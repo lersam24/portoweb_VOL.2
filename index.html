@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hisyam — Junior Web Developer</title>
+<script>
+(function(){
+  try {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var isDark = stored ? stored === 'dark' : prefersDark;
+    document.documentElement.classList.toggle('dark', isDark);
+  } catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+try{
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          error: "#ba1a1a", background: "#fcf9f8", "on-secondary-container": "#5f6161",
+          "on-primary-fixed": "#00174b", "secondary-fixed": "#e2e2e2", "surface-dim": "#dcd9d9",
+          "primary-fixed": "#dbe1ff", "on-tertiary-container": "#edf0ff", "secondary-container": "#dcdddd",
+          "primary-container": "#2563eb", "surface-bright": "#fcf9f8", "on-secondary-fixed": "#1a1c1c",
+          "inverse-primary": "#b4c5ff", "error-container": "#ffdad6", "on-tertiary-fixed-variant": "#3f4759",
+          "surface-container": "#f0edec", "surface-container-high": "#ebe7e7", secondary: "#5d5f5f",
+          "on-error-container": "#93000a", "surface-tint": "#0053db", "on-background": "#1c1b1b",
+          "on-tertiary": "#ffffff", "on-primary-container": "#eeefff", "on-surface-variant": "#434655",
+          "primary-fixed-dim": "#b4c5ff", "on-tertiary-fixed": "#141b2c", "tertiary-fixed-dim": "#bfc6dd",
+          "outline-variant": "#c3c6d7", outline: "#737686", "surface-container-highest": "#e5e2e1",
+          "inverse-surface": "#313030", "inverse-on-surface": "#f3f0ef", "on-error": "#ffffff",
+          primary: "#004ac6", "tertiary-fixed": "#dbe2fa", "surface-variant": "#e5e2e1",
+          surface: "#fcf9f8", "on-secondary": "#ffffff", "on-primary": "#ffffff",
+          "on-secondary-fixed-variant": "#454747", "tertiary-container": "#666d81",
+          "on-primary-fixed-variant": "#003ea8", "on-surface": "#1c1b1b",
+          "surface-container-low": "#f6f3f2", "surface-container-lowest": "#ffffff",
+          tertiary: "#4d5568", "secondary-fixed-dim": "#c6c6c7",
+          "dark-bg": "#0d1117", "dark-surface-alt": "#161b22",
+          "dark-text": "#e6edf3", "dark-text-secondary": "#9aa4b2",
+          "dark-primary": "#5b9dff", "dark-primary-container": "#1f3a63"
+        },
+        borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+        spacing: { gutter: "24px", unit: "8px", "margin-desktop": "64px", "container-max-width": "1280px", "margin-mobile": "20px", "section-gap": "120px" },
+        fontFamily: {
+          "headline-lg": ["Space Grotesk"], "display-xl": ["Space Grotesk"], "label-caps": ["Inter"],
+          code: ["JetBrains Mono"], "body-md": ["Inter"], "headline-md": ["Space Grotesk"],
+          "display-xl-mobile": ["Space Grotesk"], "headline-lg-mobile": ["Space Grotesk"], "body-lg": ["Inter"]
+        },
+        fontSize: {
+          "headline-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "600" }],
+          "display-xl": ["80px", { lineHeight: "1.0", letterSpacing: "-0.04em", fontWeight: "700" }],
+          "label-caps": ["12px", { lineHeight: "1.0", letterSpacing: "0.1em", fontWeight: "600" }],
+          code: ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+          "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+          "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "500" }],
+          "display-xl-mobile": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "headline-lg-mobile": ["32px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
+          "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }]
+        }
+      }
+    }
+  }
+}catch(_e){}
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-on-background text-on-background dark:text-dark-text font-body-md selection:bg-primary selection:text-white overflow-x-hidden">
+
+<div id="scroll-progress"></div>
+
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/95 dark:bg-dark-bg/90 backdrop-blur-sm border-b border-on-background/10 dark:border-white/10 transition-shadow duration-300">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-container-max-width mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-background dark:text-dark-text">DEV_WEBSAM</div>
+<div id="nav-links" class="hidden md:flex items-center gap-gutter">
+<a href="#home" data-nav="home" class="nav-link font-body-md text-body-md tracking-tight text-on-background dark:text-dark-text font-bold transition-colors duration-150">Home</a>
+<a href="#about" data-nav="about" class="nav-link font-body-md text-body-md tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-colors duration-150">About</a>
+<a href="#skills" data-nav="skills" class="nav-link font-body-md text-body-md tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-colors duration-150">Skills</a>
+<a href="#projects" data-nav="projects" class="nav-link font-body-md text-body-md tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-colors duration-150">Projects</a>
+<a href="#journey" data-nav="journey" class="nav-link font-body-md text-body-md tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-colors duration-150">Journey</a>
+<a href="#contact" data-nav="contact" class="nav-link font-body-md text-body-md tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-colors duration-150">Contact</a>
+<span id="nav-indicator"></span>
+</div>
+<div class="flex items-center gap-2">
+<button id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" class="theme-toggle relative flex items-center w-14 h-8 px-1 rounded-full border border-on-background/15 dark:border-white/15 bg-surface-container dark:bg-dark-surface-alt transition-colors duration-300">
+  <span class="theme-toggle-icon theme-toggle-icon-sun material-symbols-outlined text-[14px] text-primary dark:text-dark-primary">light_mode</span>
+  <span class="theme-toggle-icon theme-toggle-icon-moon material-symbols-outlined text-[14px] text-dark-text-secondary">dark_mode</span>
+  <span id="theme-toggle-knob" class="theme-toggle-knob absolute top-1 left-1 w-6 h-6 rounded-full bg-surface dark:bg-dark-bg border border-on-background/10 dark:border-white/10 shadow-sm flex items-center justify-center">
+    <span class="material-symbols-outlined text-[14px] text-primary dark:text-dark-primary" id="theme-toggle-knob-icon">light_mode</span>
+  </span>
+</button>
+<button id="mobile-menu-btn" class="md:hidden text-on-background dark:text-dark-text">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+</header>
+
+<!-- Everything except the footer lives inside #main-content so it can slide over the sticky footer -->
+<div id="main-content">
+<main class="pt-24">
+
+<!-- Hero Section -->
+<section id="home" class="relative max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-section-gap bg-surface dark:bg-dark-bg overflow-hidden">
+<canvas id="circuit-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-70" aria-hidden="true"></canvas>
+<div class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-7 flex flex-col items-start gap-8">
+<div class="hero-in flex flex-wrap gap-4" style="animation-delay:60ms">
+<span class="bg-primary-container/10 dark:bg-dark-primary-container/20 text-primary-container dark:text-dark-primary font-label-caps text-label-caps px-3 py-1 uppercase border border-primary-container/20 dark:border-dark-primary-container/40">PPLG Student</span>
+<span class="bg-primary-container/10 dark:bg-dark-primary-container/20 text-primary-container dark:text-dark-primary font-label-caps text-label-caps px-3 py-1 uppercase border border-primary-container/20 dark:border-dark-primary-container/40">Web Development</span>
+<span class="bg-primary-container/10 dark:bg-dark-primary-container/20 text-primary-container dark:text-dark-primary font-label-caps text-label-caps px-3 py-1 uppercase border border-primary-container/20 dark:border-dark-primary-container/40">Database Enthusiast</span>
+</div>
+<div class="hero-in" style="animation-delay:180ms">
+<h1 class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-on-background dark:text-dark-text mb-4">Hisyam</h1>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary dark:text-dark-text-secondary mb-6">Junior Web Developer</h2>
+<p class="font-body-lg text-body-lg text-secondary dark:text-dark-text-secondary max-w-xl">Building modern, high-performance websites with precision and architectural integrity. A passionate developer focused on turning complex logic into seamless digital experiences.</p>
+</div>
+<div class="hero-in flex flex-wrap gap-gutter" style="animation-delay:320ms">
+<a class="magnetic-btn bg-on-background dark:bg-dark-primary text-surface dark:text-dark-bg px-8 py-4 font-label-caps text-label-caps transition-colors duration-150 hover:opacity-90 inline-block" href="#projects">VIEW PROJECTS</a>
+<a class="magnetic-btn border border-on-background dark:border-white/20 text-on-background dark:text-dark-text px-8 py-4 font-label-caps text-label-caps transition-colors duration-150 hover:bg-on-background hover:text-surface dark:hover:bg-dark-text dark:hover:text-dark-bg inline-block" href="#contact">CONTACT ME</a>
+</div>
+</div>
+<div class="hero-in md:col-span-5 relative aspect-square" style="animation-delay:220ms">
+<div class="relative w-full h-full group tilt-3d" data-tilt data-tilt-max="8">
+  <div class="absolute -inset-2 border border-primary/20 dark:border-dark-primary/30 rounded-xl -z-10"></div>
+  <div id="hero-portrait" class="relative w-full h-full overflow-hidden rounded-xl border border-on-background/10 dark:border-white/10 bg-surface-container-low dark:bg-dark-surface-alt shadow-lg">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-5EIRlFURWUp6kOGw6fr92Ne-Y0n60oGMnHYCO7-d7ThgUiVeDkQz-hGXqSM2AsgtlSvejLq8ichsW8tKaguCI9LZoMI5LK0jQjWXq3-lZIH1Yvj1_22ys_arEzqPphDA9qelaNeED7h4ujuzcz22FYxjYx1N1ukoOKps0VCKpC5xznB4qq1NfjJ6psRxHVghSVFbk0oIDPLJq7jmJLvL5crBKKYjm1d5XSZvgIKM4oxaRf13mp3LBbWk6E8OOsSTatc" alt="Hisyam - Junior Web Developer" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+    <div class="absolute bottom-4 right-4 bg-surface/90 dark:bg-dark-bg/90 backdrop-blur-sm border border-on-background/10 dark:border-white/10 px-3 py-1.5">
+      <p class="font-label-caps text-[10px] tracking-[0.2em] text-primary dark:text-dark-primary uppercase">Profile_Ref_01</p>
+    </div>
+  </div>
+  <div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-primary dark:border-dark-primary"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Marquee ticker -->
+<div class="marquee-wrap w-full bg-on-background text-surface py-4 border-y border-on-background dark:border-white/20 overflow-hidden">
+  <div class="marquee-track">
+    <div class="flex items-center gap-10 pr-10">
+      <span class="font-label-caps text-label-caps tracking-widest">CLEAN CODE</span>
+      <span class="material-symbols-outlined text-primary-fixed-dim text-sm">star</span>
+      <span class="font-label-caps text-label-caps tracking-widest">STRUCTURAL PRECISION</span>
+      <span class="material-symbols-outlined text-primary-fixed-dim text-sm">star</span>
+      <span class="font-label-caps text-label-caps tracking-widest">USER-CENTRIC DESIGN</span>
+      <span class="material-symbols-outlined text-primary-fixed-dim text-sm">star</span>
+      <span class="font-label-caps text-label-caps tracking-widest">FULLSTACK DEVELOPMENT</span>
+      <span class="material-symbols-outlined text-primary-fixed-dim text-sm">star</span>
+    </div>
+    <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+      <span class="font-label-caps text-label-caps tracking-widest">CLEAN CODE</span>
+      <span class="material-symbols-outlined text-primary-fixed-dim text-sm">star</span>
+      <span class="font-label-caps text-label-caps tracking-widest">STRUCTURAL PRECISION</span>
+      <span class="material-symbols-outlined text-primary-fixed-dim text-sm">star</span>
+      <span class="font-label-caps text-label-caps tracking-widest">USER-CENTRIC DESIGN</span>
+      <span class="material-symbols-outlined text-primary-fixed-dim text-sm">star</span>
+      <span class="font-label-caps text-label-caps tracking-widest">FULLSTACK DEVELOPMENT</span>
+      <span class="material-symbols-outlined text-primary-fixed-dim text-sm">star</span>
+    </div>
+  </div>
+</div>
+
+<!-- About Me -->
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-section-gap bg-surface-container-low dark:bg-dark-surface-alt border-y border-on-background/5 dark:border-white/5" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-4">
+<p class="font-label-caps text-label-caps text-primary dark:text-dark-primary mb-4">IDENTITY</p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg">About Me</h2>
+</div>
+<div class="md:col-span-8">
+<p class="font-body-lg text-body-lg text-secondary dark:text-dark-text-secondary mb-12">
+I am a dedicated PPLG (Pengembangan Perangkat Lunak dan Gimm) student at SMK YAJ Depok. My journey in technology is driven by a deep curiosity about how systems interact and a commitment to mastering the craft of software development. I believe in clean code, structural precision, and user-centric design.
+</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8 border border-on-background dark:border-white/20 p-8 bg-surface dark:bg-dark-bg tilt-3d" data-tilt data-tilt-max="6">
+<div class="flex flex-col gap-2"><span class="font-label-caps text-label-caps text-secondary/60 dark:text-dark-text-secondary/80">NAME</span><span class="font-headline-md text-headline-md">Hisyam</span></div>
+<div class="flex flex-col gap-2"><span class="font-label-caps text-label-caps text-secondary/60 dark:text-dark-text-secondary/80">STATUS</span><span class="font-headline-md text-headline-md">PPLG Student</span></div>
+<div class="flex flex-col gap-2"><span class="font-label-caps text-label-caps text-secondary/60 dark:text-dark-text-secondary/80">EDUCATION</span><span class="font-headline-md text-headline-md">SMK YAJ Depok</span></div>
+<div class="flex flex-col gap-2"><span class="font-label-caps text-label-caps text-secondary/60 dark:text-dark-text-secondary/80">FOCUS</span><span class="font-headline-md text-headline-md">Full-stack Dev</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Skills Section — PINNED while cards reveal -->
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop bg-surface dark:bg-dark-bg" id="skills">
+<div id="skills-pin-track" style="height: 260vh;">
+  <div id="skills-pin-inner" class="pt-8 pb-16">
+    <div class="mb-12">
+      <p class="font-label-caps text-label-caps text-primary dark:text-dark-primary mb-4">CORE COMPETENCIES · SCROLL TO REVEAL</p>
+      <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg">Technical Arsenal</h2>
+      <div class="h-px w-full bg-on-background/10 dark:bg-white/10 mt-8 relative overflow-hidden">
+        <div id="skill-progress-fill" class="skill-progress-fill h-full w-full bg-primary dark:bg-dark-primary"></div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      <div class="skill-card tilt-3d border border-on-background/10 dark:border-white/10 p-8 hover:border-primary dark:hover:border-dark-primary transition-colors duration-300" data-tilt data-tilt-max="10" data-index="0">
+        <span class="material-symbols-outlined text-primary dark:text-dark-primary mb-6 text-4xl">web</span>
+        <h3 class="font-headline-md text-headline-md mb-6">Frontend</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">HTML5</span>
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">CSS3</span>
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">JAVASCRIPT</span>
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">REACT</span>
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">TAILWIND</span>
+        </div>
+      </div>
+      <div class="skill-card tilt-3d border border-on-background/10 dark:border-white/10 p-8 hover:border-primary dark:hover:border-dark-primary transition-colors duration-300" data-tilt data-tilt-max="10" data-index="1">
+        <span class="material-symbols-outlined text-primary dark:text-dark-primary mb-6 text-4xl">terminal</span>
+        <h3 class="font-headline-md text-headline-md mb-6">Backend</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">PHP</span>
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">NODE.JS</span>
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">EXPRESS</span>
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">REST API</span>
+        </div>
+      </div>
+      <div class="skill-card tilt-3d border border-on-background/10 dark:border-white/10 p-8 hover:border-primary dark:hover:border-dark-primary transition-colors duration-300" data-tilt data-tilt-max="10" data-index="2">
+        <span class="material-symbols-outlined text-primary dark:text-dark-primary mb-6 text-4xl">database</span>
+        <h3 class="font-headline-md text-headline-md mb-6">Database</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">MYSQL</span>
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">POSTGRESQL</span>
+          <span class="bg-secondary-container/30 dark:bg-white/10 dark:text-dark-text-secondary px-3 py-1 font-label-caps text-label-caps">MONGODB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Projects Section -->
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-section-gap bg-surface dark:bg-dark-bg" id="projects">
+<div class="flex justify-between items-end mb-16">
+<div>
+<p class="font-label-caps text-label-caps text-primary dark:text-dark-primary mb-4">PORTFOLIO</p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg">Selected Works</h2>
+</div>
+<div class="hidden md:block font-label-caps text-label-caps text-secondary dark:text-dark-text-secondary">SCROLL TO EXPLORE</div>
+</div>
+<div class="flex flex-col gap-16">
+<article class="reveal-up grid grid-cols-1 md:grid-cols-12 gap-gutter group cursor-pointer border-b border-on-background/10 dark:border-white/10 pb-16">
+<div class="md:col-span-1 font-display-xl text-display-xl opacity-10 group-hover:opacity-100 group-hover:text-primary transition-all duration-500">01</div>
+<div class="project-media tilt-3d md:col-span-6" data-tilt data-tilt-max="6">
+<div class="wipe-mask"></div>
+<img class="w-full grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105" alt="Equipment lending dashboard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzhjdL3eMzSkoKio4o7LdIHWP4qerl8aSVM2TFwhaKhZLrZkeKh03UR0tn1GWp5fqC2srZOdCxhA32JOG_SuLWFtsh6kSwi1XtOBirGG5PbqIGtOD9CbbfH0SMqmly-D8Jxz91SSuUkQPMt3hMQ8FV-Z2BddmnR8CyijotsF5sHMuW8zqYhgIWt5c6KsdYnFM9BeNsSgqHDDiz7dQjAvKvbJyltZPZLnhe9FUekSqoV4D4T-PIA-ppN2DhlMWKxHwztB45Ds7WeiSxmBM">
+</div>
+<div class="md:col-span-5 flex flex-col justify-center">
+<h3 class="font-headline-lg text-headline-lg mb-4">Sistem Peminjaman Alat</h3>
+<p class="font-body-md text-body-md text-secondary dark:text-dark-text-secondary mb-6">A comprehensive equipment management system built with PHP and MySQL. Designed to streamline the lending workflow for educational environments.</p>
+<div class="flex gap-4"><span class="font-code text-code text-primary-container dark:text-dark-primary">Node.JS / MySQL</span></div>
+</div>
+</article>
+<article class="reveal-up grid grid-cols-1 md:grid-cols-12 gap-gutter group cursor-pointer border-b border-on-background/10 dark:border-white/10 pb-16">
+<div class="md:col-span-1 font-display-xl text-display-xl opacity-10 group-hover:opacity-100 group-hover:text-primary transition-all duration-500">02</div>
+<div class="project-media tilt-3d md:col-span-6" data-tilt data-tilt-max="6">
+<div class="wipe-mask"></div>
+<img class="w-full grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105" alt="Birthday invitation site" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs8p8HFrfF5QiTcPBwBzlz9k2keVgAyjGGnYlBWml4pBve7OfpdUnM_NxGGULH7jQigLoLpf2EFuYTaSzyXfgSRwH_SCq2y_blFAxlh6Xd3tnivivHV6cCVoU5BhhxZwHsYUlgQ21SReEvfFuWWMTtbvneGbb9vfKqb3fhKnUB7D8cP2yTXhfRO2ge_ZswYbq1rW4PaHo6AisZh8k2vM4htiTkq2Ltx-dU06VsRaeV34BJHfIHOb_-SqfnCzh6h9E2-WQsXBMnIvIUxSk">
+</div>
+<div class="md:col-span-5 flex flex-col justify-center">
+<h3 class="font-headline-lg text-headline-lg mb-4">Digital Food Product Website</h3>
+<p class="font-body-md text-body-md text-secondary dark:text-dark-text-secondary mb-6">Interactive celebration landing page focusing on motion design and responsive layouts. Leverages native JavaScript for fluid interactions.</p>
+<div class="flex gap-4"><span class="font-code text-code text-primary-container dark:text-dark-primary">HTML / CSS / JS</span></div>
+</div>
+</article>
+<article class="reveal-up grid grid-cols-1 md:grid-cols-12 gap-gutter group cursor-pointer border-b border-on-background/10 dark:border-white/10 pb-16">
+<div class="md:col-span-1 font-display-xl text-display-xl opacity-10 group-hover:opacity-100 group-hover:text-primary transition-all duration-500">03</div>
+<div class="project-media tilt-3d md:col-span-6" data-tilt data-tilt-max="6">
+<div class="wipe-mask"></div>
+<img class="w-full grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105" alt="CRUD admin panel" src="assets/Screenshot%202026-07-07%20090347.png">
+</div>
+<div class="md:col-span-5 flex flex-col justify-center">
+<h3 class="font-headline-lg text-headline-lg mb-4">CRUD Management System</h3>
+<p class="font-body-md text-body-md text-secondary dark:text-dark-text-secondary mb-6">A robust administrative back-office tool for managing dynamic content. Focused on data integrity and intuitive UX patterns.</p>
+<div class="flex gap-4"><span class="font-code text-code text-primary-container dark:text-dark-primary">Fullstack Development</span></div>
+</div>
+</article>
+</div>
+</section>
+
+<!-- Journey Section -->
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-section-gap bg-surface-container-low dark:bg-dark-surface-alt border-y border-on-background/5 dark:border-white/5" id="journey">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-4">
+<p class="font-label-caps text-label-caps text-primary dark:text-dark-primary mb-4">TIMELINE</p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-8">Professional Trajectory</h2>
+</div>
+<div id="journey-container" class="md:col-span-8 flex flex-col gap-12 relative">
+<div class="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-on-background/10 dark:bg-white/10"></div>
+<div id="journey-line-fill" class="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-primary dark:bg-dark-primary"></div>
+<div class="journey-step relative pl-12 md:pl-24" data-step="0">
+<div class="journey-dot absolute left-[-4px] md:left-[28px] top-2 w-2 h-2 rounded-full bg-on-background/20 dark:bg-white/20 ring-4 ring-surface"></div>
+<span class="journey-year font-display-xl text-headline-lg text-on-background dark:text-dark-text opacity-20 block mb-2">2024</span>
+<h4 class="font-headline-md text-headline-md mb-2">Foundation &amp; Fundamentals</h4>
+<p class="font-body-md text-secondary dark:text-dark-text-secondary">Starting the journey at SMK YAJ Depok, mastering core web technologies and building the first set of functional applications.</p>
+</div>
+<div class="journey-step relative pl-12 md:pl-24" data-step="1">
+<div class="journey-dot absolute left-[-4px] md:left-[28px] top-2 w-2 h-2 rounded-full bg-on-background/20 dark:bg-white/20 ring-4 ring-surface"></div>
+<span class="journey-year font-display-xl text-headline-lg text-on-background dark:text-dark-text opacity-20 block mb-2">2025</span>
+<h4 class="font-headline-md text-headline-md mb-2">Fullstack Specialization</h4>
+<p class="font-body-md text-secondary dark:text-dark-text-secondary">Deepening expertise in database management and complex backend architectures while exploring modern frontend frameworks.</p>
+</div>
+<div class="journey-step relative pl-12 md:pl-24" data-step="2">
+<div class="journey-dot absolute left-[-4px] md:left-[28px] top-2 w-2 h-2 rounded-full bg-on-background/20 dark:bg-white/20 ring-4 ring-surface"></div>
+<span class="journey-year font-display-xl text-headline-lg text-on-background dark:text-dark-text opacity-20 block mb-2">2026</span>
+<h4 class="font-headline-md text-headline-md mb-2">Industry immersion and official government websites</h4>
+<p class="font-body-md text-secondary dark:text-dark-text-secondary">Focusing on professional collaborations, real-world deployment strategies, and refining the art of craft-based development.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-section-gap bg-surface dark:bg-dark-bg" id="contact">
+<div class="text-center flex flex-col items-center gap-12">
+<h2 class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl max-w-4xl mx-auto">Let's Build Something Together</h2>
+<div class="flex flex-wrap justify-center gap-12 mt-8">
+<a class="social-link group flex flex-col items-center gap-2" href="mailto:hello@hisyam.dev">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">alternate_email</span>
+<span class="font-label-caps text-label-caps">EMAIL</span>
+</a>
+<a class="social-link group flex flex-col items-center gap-2" href="https://github.com/lersam24">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">code</span>
+<span class="font-label-caps text-label-caps">GITHUB</span>
+</a>
+<a class="social-link group flex flex-col items-center gap-2" href="https://www.instagram.com/hzyammfck_/">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">camera</span>
+<span class="font-label-caps text-label-caps">INSTAGRAM</span>
+</a>
+</div>
+<div class="flex flex-wrap justify-center gap-gutter mt-12 w-full max-w-lg">
+<button class="flex-1 bg-on-background dark:bg-dark-primary text-surface dark:text-dark-bg px-8 py-5 font-label-caps text-label-caps flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm">download</span> DOWNLOAD CV
+</button>
+<button class="flex-1 border border-on-background dark:border-white/20 text-on-background dark:text-dark-text px-8 py-5 font-label-caps text-label-caps hover:bg-on-background hover:text-surface dark:hover:bg-dark-text dark:hover:text-dark-bg transition-all">
+CONTACT ME
+</button>
+</div>
+</div>
+</section>
+
+</main>
+</div><!-- /#main-content -->
+
+<!-- Footer — sits sticky underneath #main-content, revealed as it slides up -->
+<footer id="site-footer" class="w-full bg-on-background text-surface flex items-end">
+<div class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto pb-16">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-gutter">
+<div class="flex flex-col gap-4">
+<div class="font-headline-md text-headline-md font-bold">DEV_ARCHIVE</div>
+<p class="font-label-caps text-label-caps text-surface/60">© 2026 DEVARC. CODE AS CRAFT.</p>
+</div>
+<div class="flex gap-gutter">
+<a class="font-label-caps text-label-caps text-surface/70 hover:text-primary-fixed-dim transition-colors duration-150" href="#">LinkedIn</a>
+<a class="font-label-caps text-label-caps text-surface/70 hover:text-primary-fixed-dim transition-colors duration-150" href="#">GitHub</a>
+<a class="font-label-caps text-label-caps text-surface/70 hover:text-primary-fixed-dim transition-colors duration-150" href="#">Twitter</a>
+<a class="font-label-caps text-label-caps text-surface/70 hover:text-primary-fixed-dim transition-colors duration-150" href="#">ReadCV</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
