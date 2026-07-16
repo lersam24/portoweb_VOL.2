@@ -78,7 +78,7 @@ try{
 
 <!-- TopNavBar -->
 <header class="fixed top-0 w-full z-50 bg-surface/95 dark:bg-dark-bg/90 backdrop-blur-sm border-b border-on-background/10 dark:border-white/10 transition-shadow duration-300">
-<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-container-max-width mx-auto">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-container-max-width mx-auto relative z-50">
 <div class="font-headline-md text-headline-md font-bold text-on-background dark:text-dark-text">DEV_WEBSAM</div>
 <div id="nav-links" class="hidden md:flex items-center gap-gutter">
 <a href="#home" data-nav="home" class="nav-link font-body-md text-body-md tracking-tight text-on-background dark:text-dark-text font-bold transition-colors duration-150">Home</a>
@@ -97,11 +97,23 @@ try{
     <span class="material-symbols-outlined text-[14px] text-primary dark:text-dark-primary" id="theme-toggle-knob-icon">light_mode</span>
   </span>
 </button>
-<button id="mobile-menu-btn" class="md:hidden text-on-background dark:text-dark-text">
-<span class="material-symbols-outlined">menu</span>
+<button id="mobile-menu-btn" class="md:hidden text-on-background dark:text-dark-text flex items-center justify-center p-2 focus:outline-none" aria-label="Toggle navigation menu">
+<span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
 </button>
 </div>
 </nav>
+
+<!-- Mobile Navigation Drawer Overlay -->
+<div id="mobile-menu" class="fixed inset-0 top-[56px] w-full h-[calc(100vh-56px)] bg-surface/98 dark:bg-dark-bg/98 backdrop-blur-md z-45 transform translate-x-full transition-transform duration-350 ease-out flex flex-col p-8 border-t border-on-background/10 dark:border-white/10 md:hidden">
+<div class="flex flex-col gap-6 my-auto text-center">
+<a href="#home" class="mobile-nav-link font-headline-md text-2xl tracking-tight text-on-background dark:text-dark-text font-bold transition-all duration-150">Home</a>
+<a href="#about" class="mobile-nav-link font-headline-md text-2xl tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-all duration-150">About</a>
+<a href="#skills" class="mobile-nav-link font-headline-md text-2xl tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-all duration-150">Skills</a>
+<a href="#projects" class="mobile-nav-link font-headline-md text-2xl tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-all duration-150">Projects</a>
+<a href="#journey" class="mobile-nav-link font-headline-md text-2xl tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-all duration-150">Journey</a>
+<a href="#contact" class="mobile-nav-link font-headline-md text-2xl tracking-tight text-secondary dark:text-dark-text-secondary hover:text-on-background dark:hover:text-dark-text transition-all duration-150">Contact</a>
+</div>
+</div>
 </header>
 
 <!-- Everything except the footer lives inside #main-content so it can slide over the sticky footer -->
@@ -128,7 +140,7 @@ try{
 <a class="magnetic-btn border border-on-background dark:border-white/20 text-on-background dark:text-dark-text px-8 py-4 font-label-caps text-label-caps transition-colors duration-150 hover:bg-on-background hover:text-surface dark:hover:bg-dark-text dark:hover:text-dark-bg inline-block" href="#contact">CONTACT ME</a>
 </div>
 </div>
-<div class="hero-in md:col-span-5 relative aspect-square" style="animation-delay:220ms">
+<div class="hero-in md:col-span-5 relative aspect-square w-full max-w-[360px] mx-auto md:max-w-none" style="animation-delay:220ms">
 <div class="relative w-full h-full group tilt-3d" data-tilt data-tilt-max="8">
   <div class="absolute -inset-2 border border-primary/20 dark:border-dark-primary/30 rounded-xl -z-10"></div>
   <div id="hero-portrait" class="relative w-full h-full overflow-hidden rounded-xl border border-on-background/10 dark:border-white/10 bg-surface-container-low dark:bg-dark-surface-alt shadow-lg">
@@ -190,9 +202,8 @@ I am a dedicated PPLG (Pengembangan Perangkat Lunak dan Gimm) student at SMK YAJ
 </div>
 </section>
 
-<!-- Skills Section — PINNED while cards reveal -->
 <section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop bg-surface dark:bg-dark-bg" id="skills">
-<div id="skills-pin-track" style="height: 260vh;">
+<div id="skills-pin-track">
   <div id="skills-pin-inner" class="pt-8 pb-16">
     <div class="mb-12">
       <p class="font-label-caps text-label-caps text-primary dark:text-dark-primary mb-4">CORE COMPETENCIES · SCROLL TO REVEAL</p>
@@ -255,7 +266,7 @@ I am a dedicated PPLG (Pengembangan Perangkat Lunak dan Gimm) student at SMK YAJ
 </div>
 <div class="md:col-span-5 flex flex-col justify-center">
 <h3 class="font-headline-lg text-headline-lg mb-4">Sistem Peminjaman Alat</h3>
-<p class="font-body-md text-body-md text-secondary dark:text-dark-text-secondary mb-6">A comprehensive equipment management system built with PHP and MySQL. Designed to streamline the lending workflow for educational environments.</p>
+<p class="font-body-md text-body-md text-secondary dark:text-dark-text-secondary mb-6">A comprehensive equipment management system built with Node.js and MySQL. Designed to streamline the lending workflow for educational environments.</p>
 <div class="flex gap-4"><span class="font-code text-code text-primary-container dark:text-dark-primary">Node.JS / MySQL</span></div>
 </div>
 </article>
@@ -263,7 +274,7 @@ I am a dedicated PPLG (Pengembangan Perangkat Lunak dan Gimm) student at SMK YAJ
 <div class="md:col-span-1 font-display-xl text-display-xl opacity-10 group-hover:opacity-100 group-hover:text-primary transition-all duration-500">02</div>
 <div class="project-media tilt-3d md:col-span-6" data-tilt data-tilt-max="6">
 <div class="wipe-mask"></div>
-<img class="w-full grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105" alt="Birthday invitation site" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs8p8HFrfF5QiTcPBwBzlz9k2keVgAyjGGnYlBWml4pBve7OfpdUnM_NxGGULH7jQigLoLpf2EFuYTaSzyXfgSRwH_SCq2y_blFAxlh6Xd3tnivivHV6cCVoU5BhhxZwHsYUlgQ21SReEvfFuWWMTtbvneGbb9vfKqb3fhKnUB7D8cP2yTXhfRO2ge_ZswYbq1rW4PaHo6AisZh8k2vM4htiTkq2Ltx-dU06VsRaeV34BJHfIHOb_-SqfnCzh6h9E2-WQsXBMnIvIUxSk">
+<img class="w-full grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105" alt="Birthday invitation site" src="images/cimut.png">
 </div>
 <div class="md:col-span-5 flex flex-col justify-center">
 <h3 class="font-headline-lg text-headline-lg mb-4">Digital Food Product Website</h3>
@@ -275,7 +286,7 @@ I am a dedicated PPLG (Pengembangan Perangkat Lunak dan Gimm) student at SMK YAJ
 <div class="md:col-span-1 font-display-xl text-display-xl opacity-10 group-hover:opacity-100 group-hover:text-primary transition-all duration-500">03</div>
 <div class="project-media tilt-3d md:col-span-6" data-tilt data-tilt-max="6">
 <div class="wipe-mask"></div>
-<img class="w-full grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105" alt="CRUD admin panel" src="assets/Screenshot%202026-07-07%20090347.png">
+<img class="w-full grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105" alt="CRUD admin panel" src="images/Screenshot 2026-07-16 144139.png">
 </div>
 <div class="md:col-span-5 flex flex-col justify-center">
 <h3 class="font-headline-lg text-headline-lg mb-4">CRUD Management System</h3>
@@ -351,7 +362,7 @@ CONTACT ME
 </div><!-- /#main-content -->
 
 <!-- Footer — sits sticky underneath #main-content, revealed as it slides up -->
-<footer id="site-footer" class="w-full bg-on-background text-surface flex items-end">
+<footer id="site-footer" class="w-full bg-on-background text-surface flex items-end pt-16 md:pt-0">
 <div class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto pb-16">
 <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-gutter">
 <div class="flex flex-col gap-4">
